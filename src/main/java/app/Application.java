@@ -2,12 +2,12 @@ package app;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import ui.MainApp;
 
 @SpringBootApplication(scanBasePackages = {"app", "aspect", "config"})
 public class Application {
 
     public static void main(String[] args) {
-        SpringApplication.run(Application.class, args);
+        javafx.application.Application.launch(MainApp.class, args);
     }
 }

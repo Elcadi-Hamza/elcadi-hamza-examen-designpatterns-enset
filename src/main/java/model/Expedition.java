@@ -1,11 +1,14 @@
 package model;
 
+import observer.ObservateurExpedition;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 public class Expedition {
+    private final List<ObservateurExpedition> observateurs = new ArrayList<>();
 
     private final Colis colis;
 
@@ -44,7 +47,6 @@ public class Expedition {
         if (itineraire.isEmpty()) {
             return false;
         }
-
         for (int i = 0; i < itineraire.size() - 1; i++) {
 
             Troncon actuel = itineraire.get(i);
@@ -86,7 +88,7 @@ public class Expedition {
             );
         }
 
-        etat = EtatExpedition.EN_TRANSIT;
+        changerEtat(EtatExpedition.EN_TRANSIT);
     }
 
     public void confirmerLivraison() {
@@ -97,7 +99,7 @@ public class Expedition {
             );
         }
 
-        etat = EtatExpedition.LIVREE;
+        changerEtat(EtatExpedition.LIVREE);
     }
 
     private void verifierEtatPreparation() {
@@ -120,4 +122,34 @@ public class Expedition {
     public EtatExpedition getEtat() {
         return etat;
     }
+
+    public void abonner(ObservateurExpedition observateur) {
+        Objects.requireNonNull(observateur);
+
+        if (!observateurs.contains(observateur)) {
+            observateurs.add(observateur);
+        }
+    }
+
+    public void desabonner(ObservateurExpedition observateur) {
+        observateurs.remove(observateur);
+    }
+    private void notifierObservateurs(
+            EtatExpedition ancienEtat,
+            EtatExpedition nouvelEtat) {
+        for (ObservateurExpedition observateur :
+                new ArrayList<>(observateurs)) {
+
+            observateur.mettreAJour(this, ancienEtat, nouvelEtat);
+        }
+    }
+    private void changerEtat(EtatExpedition nouvelEtat) {
+
+        EtatExpedition ancienEtat = this.etat;
+
+        this.etat = nouvelEtat;
+
+        notifierObservateurs(ancienEtat, nouvelEtat);
+    }
+
 }

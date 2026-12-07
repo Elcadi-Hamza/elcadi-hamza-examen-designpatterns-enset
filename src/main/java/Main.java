@@ -1,11 +1,12 @@
 import model.*;
 import strategy.Tarification;
+import strategy.TarificationExpress;
+import strategy.TarificationStandard;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        // Sites
         Site casablanca = new Site(
                 "S1", "Casablanca", TypeSite.DEPOT
         );
@@ -18,41 +19,37 @@ public class Main {
                 "S3", "Kenitra", TypeSite.POINT_RELAIS
         );
 
-        // Parcel
         Colis colis = new Colis("COLIS001", 10);
 
-        // Standard pricing (temporary implementation)
-        Tarification standard = (poids, distance) ->
-                5 + 0.08 * distance + 1.50 * poids;
+        // Create pricing strategies
+        Tarification standard = new TarificationStandard();
+        Tarification express = new TarificationExpress();
 
-        // Segments
+        // Create segments
         Troncon t1 = new Troncon(
                 casablanca, rabat, 90, standard
         );
 
         Troncon t2 = new Troncon(
-                rabat, kenitra, 45, standard
+                rabat, kenitra, 45, express
         );
 
-        // Expedition
+        // Create expedition
         Expedition expedition = new Expedition(colis);
 
         expedition.ajouterTroncon(t1);
         expedition.ajouterTroncon(t2);
 
-        // Estimate cost
+        // Calculate total cost
         System.out.println(
-                "Coût : " + expedition.estimerCout() + " DH"
+                "Cout initial : " + expedition.estimerCout() + " DH"
         );
 
-        // Shipment
-        expedition.expedier();
+        // Replace the pricing strategy of t2
+        t2.setTarification(standard);
 
-        System.out.println("Etat : " + expedition.getEtat());
-
-        // Delivery
-        expedition.confirmerLivraison();
-
-        System.out.println("Etat : " + expedition.getEtat());
+        System.out.println(
+                "Cout apres changement : " + expedition.estimerCout() + " DH"
+        );
     }
 }

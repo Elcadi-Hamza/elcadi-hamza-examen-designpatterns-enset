@@ -1,55 +1,23 @@
-import model.*;
+import adapter.AncienCalculateur;
+import adapter.AncienCalculateurAdapter;
 import strategy.Tarification;
-import strategy.TarificationExpress;
-import strategy.TarificationStandard;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Site casablanca = new Site(
-                "S1", "Casablanca", TypeSite.DEPOT
-        );
+        AncienCalculateur ancien = (poidsGrammes, distanceKm) -> {
 
-        Site rabat = new Site(
-                "S2", "Rabat", TypeSite.CENTRE_DE_TRI
-        );
+            System.out.println("Poids reçu : " + poidsGrammes + " g");
 
-        Site kenitra = new Site(
-                "S3", "Kenitra", TypeSite.POINT_RELAIS
-        );
+            return 1234; // 1234 centimes
+        };
 
-        Colis colis = new Colis("COLIS001", 10);
+        Tarification tarification =
+                new AncienCalculateurAdapter(ancien);
 
-        // Create pricing strategies
-        Tarification standard = new TarificationStandard();
-        Tarification express = new TarificationExpress();
+        double cout = tarification.calculerCout(10.0006, 90);
 
-        // Create segments
-        Troncon t1 = new Troncon(
-                casablanca, rabat, 90, standard
-        );
-
-        Troncon t2 = new Troncon(
-                rabat, kenitra, 45, express
-        );
-
-        // Create expedition
-        Expedition expedition = new Expedition(colis);
-
-        expedition.ajouterTroncon(t1);
-        expedition.ajouterTroncon(t2);
-
-        // Calculate total cost
-        System.out.println(
-                "Cout initial : " + expedition.estimerCout() + " DH"
-        );
-
-        // Replace the pricing strategy of t2
-        t2.setTarification(standard);
-
-        System.out.println(
-                "Cout apres changement : " + expedition.estimerCout() + " DH"
-        );
+        System.out.println("Coût : " + cout + " DH");
     }
 }

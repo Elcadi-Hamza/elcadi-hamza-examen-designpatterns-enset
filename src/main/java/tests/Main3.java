@@ -1,3 +1,5 @@
+package tests;
+
 import adapter.AncienCalculateur;
 import adapter.AncienCalculateurAdapter;
 import strategy.Tarification;

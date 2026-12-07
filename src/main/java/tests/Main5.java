@@ -1,3 +1,5 @@
+package tests;
+
 import model.*;
 import observer.ObservateurExpedition;
 import observer.ServiceInformationClientObserver;
@@ -5,7 +7,7 @@ import observer.TableauDeBordObserver;
 import strategy.Tarification;
 import strategy.TarificationStandard;
 
-public class Main {
+public class Main5 {
 
     public static void main(String[] args) {
 
